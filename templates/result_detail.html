@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Result Details - RealtyAssistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* Header - Matching Index */
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        /* Buttons - Matching Index */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        /* Server Info - Matching Index */
+        .server-info {
+            background: #f0f4ff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            color: #4a5568;
+            font-size: 14px;
+            border: 1px solid #e0e7ff;
+            display: inline-block;
+        }
+
+        /* Result Summary Card */
+        .result-summary {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Decision Badge */
+        .decision-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .qualified {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 1px solid #a5d6a7;
+        }
+
+        .not-qualified {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #ef9a9a;
+        }
+
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .info-item {
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border: 1px solid #edf2f7;
+        }
+
+        .info-label {
+            color: #718096;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        /* Properties Box - Matching Index Gradient */
+        .properties-box {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            color: white;
+            margin: 25px 0;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .properties-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .properties-label {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        /* Reason Box */
+        .reason-box {
+            padding: 20px;
+            background: #fff3e0;
+            border-left: 4px solid #ed8936;
+            border-radius: 10px;
+            margin: 25px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .reason-box strong {
+            color: #c05621;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .reason-box p {
+            color: #744210;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* JSON Box */
+        .json-box {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            margin: 20px 0;
+            overflow-x: auto;
+            border: 1px solid #4a5568;
+        }
+
+        .json-key {
+            color: #63b3ed;
+        }
+
+        .json-string {
+            color: #9ae6b4;
+        }
+
+        .json-number {
+            color: #fbbf24;
+        }
+
+        .json-boolean {
+            color: #f687b3;
+        }
+
+        /* Transcript Section */
+        .transcript {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .transcript h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Message Bubbles - Matching Chat Page */
+        .message {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 12px;
+            max-width: 90%;
+        }
+
+        .bot-message {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            margin-right: auto;
+        }
+
+        .user-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .bot-message .message-header {
+            color: #718096;
+        }
+
+        .user-message .message-header {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .message-sender {
+            font-weight: 600;
+        }
+
+        .message-content {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .user-message .message-content {
+            color: white;
+        }
+
+        /* Section Headers */
+        .section-header {
+            color: #4a5568;
+            margin: 30px 0 15px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .message {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Qualification Result Details</h1>
+            </div>
+            <div>
+                <a href="/results" class="btn btn-secondary">← Back to Results</a>
+                <a href="/" class="btn btn-secondary" style="margin-left: 10px;">Home</a>
+            </div>
+        </div>
+
+        <!-- Server Info -->
+        <div class="server-info">
+            Connected to: LAPPY\SQLEXPRESS | Database: RealtyAssistantDB
+        </div>
+
+        <!-- Result Summary -->
+        <div class="result-summary">
+            <!-- Decision Badge -->
+            <div class="decision-badge {% if result.is_qualified %}qualified{% else %}not-qualified{% endif %}">
+                {{ result.final_decision }}
+            </div>
+
+            <!-- Info Grid -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-label">Confirmed Name</div>
+                    <div class="info-value">{{ result.confirmed_name or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Phone Number</div>
+                    <div class="info-value">{{ lead.phone }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Email</div>
+                    <div class="info-value">{{ lead.email or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Location</div>
+                    <div class="info-value">{{ result.location or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Property Type</div>
+                    <div class="info-value">{{ result.property_type or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Topology</div>
+                    <div class="info-value">{{ result.topology or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Budget</div>
+                    <div class="info-value">{{ result.budget_raw or 'Not provided' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Sales Rep Consent</div>
+                    <div class="info-value">{{ 'Yes' if result.consent_for_rep else 'No' }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Qualified On</div>
+                    <div class="info-value">{{ result.created_at.strftime('%d-%m-%Y %H:%M') }}</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Lead Status</div>
+                    <div class="info-value">{{ lead.status }}</div>
+                </div>
+            </div>
+
+            <!-- Properties Found -->
+            <div class="properties-box">
+                <div class="properties-number">{{ result.properties_found }}</div>
+                <div class="properties-label">Matching Properties Found</div>
+            </div>
+
+            <!-- Qualification Reason -->
+            <div class="reason-box">
+                <strong>Qualification Reason</strong>
+                <p>{{ result.qualification_reason }}</p>
+            </div>
+
+            <!-- JSON Summary -->
+            <h3 class="section-header">JSON Summary</h3>
+            <div class="json-box">
+                {<br>
+                &nbsp;&nbsp;<span class="json-key">"lead_id"</span>: <span class="json-number">{{ lead.lead_id }}</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"confirmed_name"</span>: <span class="json-string">"{{ result.confirmed_name or '' }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"phone"</span>: <span class="json-string">"{{ lead.phone }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"location"</span>: <span class="json-string">"{{ result.location or '' }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"property_type"</span>: <span class="json-string">"{{ result.property_type or '' }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"topology"</span>: <span class="json-string">"{{ result.topology or '' }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"budget"</span>: <span class="json-string">"{{ result.budget_raw or '' }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"consent_for_rep"</span>: <span class="json-boolean">{{ 'true' if result.consent_for_rep else 'false' }}</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"properties_found"</span>: <span class="json-number">{{ result.properties_found }}</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"is_qualified"</span>: <span class="json-boolean">{{ 'true' if result.is_qualified else 'false' }}</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"decision"</span>: <span class="json-string">"{{ result.final_decision }}"</span>,<br>
+                &nbsp;&nbsp;<span class="json-key">"reason"</span>: <span class="json-string">"{{ result.qualification_reason | replace('\n', '\\n') }}"</span><br>
+                }
+            </div>
+        </div>
+
+        <!-- Full Transcript -->
+        <div class="transcript">
+            <h3>Full Conversation Transcript</h3>
+            {% for msg in messages %}
+            <div class="message {% if msg.sender == 'Bot' %}bot-message{% else %}user-message{% endif %}">
+                <div class="message-header">
+                    <span class="message-sender">{{ msg.sender }}</span>
+                    <span>{{ msg.timestamp.strftime('%H:%M:%S') }}</span>
+                </div>
+                <div class="message-content">{{ msg.message }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

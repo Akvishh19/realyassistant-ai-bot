@@ -1,0 +1,7 @@
+Flask==2.3.2
+Flask-SQLAlchemy==3.0.5
+pyodbc==5.0.1
+python-dotenv==1.0.0
+requests==2.31.0
+twilio==8.10.0
+tenacity==8.2.3

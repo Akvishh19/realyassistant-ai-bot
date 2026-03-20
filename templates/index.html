@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RealtyAssistant - Lead Qualification Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header - Clean & Professional */
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #667eea;
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .server-info {
+            background: #f0f4ff;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #4a5568;
+            display: inline-block;
+            border: 1px solid #e0e7ff;
+        }
+
+        /* Simple Stats Bar */
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.15);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 150px;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-box .value {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-box .label {
+            color: rgba(255,255,255,0.9);
+            font-size: 14px;
+        }
+
+        /* Cards Grid */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .card h3 {
+            color: #4a5568;
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: #718096;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Card-specific colors */
+        .card:nth-child(1) h3 { color: #667eea; }
+        .card:nth-child(2) h3 { color: #48bb78; }
+        .card:nth-child(3) h3 { color: #9f7aea; }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .card:nth-child(2) .btn-secondary {
+            color: #48bb78;
+            border-color: #48bb78;
+        }
+
+        .card:nth-child(2) .btn-secondary:hover {
+            background: #48bb78;
+            color: white;
+        }
+
+        .card:nth-child(3) .btn-secondary {
+            color: #9f7aea;
+            border-color: #9f7aea;
+        }
+
+        .card:nth-child(3) .btn-secondary:hover {
+            background: #9f7aea;
+            color: white;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .features h2 {
+            color: #4a5568;
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-item {
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-item strong {
+            color: #2d3748;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .feature-item p {
+            color: #718096;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .step-badge {
+            font-size: 12px;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: white;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-row {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+
+            .stat-box {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>RealtyAssistant</h1>
+            <p class="subtitle">Lead Qualification Bot for Real Estate</p>
+            <div class="server-info">
+                Connected to: LAPPY\SQLEXPRESS | Database: RealtyAssistantDB
+            </div>
+        </div>
+
+        <!-- Simple Stats -->
+        <div class="stats-row">
+            <div class="stat-box">
+                <div class="value">24/7</div>
+                <div class="label">Availability</div>
+            </div>
+            <div class="stat-box">
+                <div class="value">AI</div>
+                <div class="label">Powered</div>
+            </div>
+            <div class="stat-box">
+                <div class="value">Real-time</div>
+                <div class="label">Qualification</div>
+            </div>
+        </div>
+
+        <!-- Main Cards -->
+        <div class="cards">
+            <div class="card">
+                <h3>New Lead</h3>
+                <p>Create a new lead and start qualification conversation. The bot will follow the complete script from the PDF.</p>
+                <a href="/lead/new" class="btn btn-primary">Start New Qualification</a>
+            </div>
+
+            <div class="card">
+                <h3>View Leads</h3>
+                <p>See all leads, their status, and ongoing conversations. Track qualification progress.</p>
+                <a href="/leads" class="btn btn-secondary">View Leads</a>
+            </div>
+
+            <div class="card">
+                <h3>Results</h3>
+                <p>View all qualification results, decisions, and full conversation transcripts.</p>
+                <a href="/results" class="btn btn-secondary">View Results</a>
+            </div>
+        </div>
+
+        <!-- Process Steps -->
+        <div class="features">
+            <h2>Qualification Process</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="step-badge">STEP 01</span>
+                    <strong>Lead Capture</strong>
+                    <p>Accept lead details: Name, Phone & Email</p>
+                </div>
+                <div class="feature-item">
+                    <span class="step-badge">STEP 02</span>
+                    <strong>Contact Initiation</strong>
+                    <p>Voice or Chat with fallback</p>
+                </div>
+                <div class="feature-item">
+                    <span class="step-badge">STEP 03</span>
+                    <strong>Information Extraction</strong>
+                    <p>Location, Property Type, Topology, Budget, Consent</p>
+                </div>
+                <div class="feature-item">
+                    <span class="step-badge">STEP 04</span>
+                    <strong>Property Search</strong>
+                    <p>Query realtyassistant.in with retry logic</p>
+                </div>
+                <div class="feature-item">
+                    <span class="step-badge">STEP 05</span>
+                    <strong>Qualification Rules</strong>
+                    <p>7 deterministic rules with detailed reasons</p>
+                </div>
+                <div class="feature-item">
+                    <span class="step-badge">STEP 06</span>
+                    <strong>Data Persistence</strong>
+                    <p>Store transcripts and JSON summary</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>RealtyAssistant • SQL Server with Windows Authentication • Server: LAPPY\SQLEXPRESS</p>
+        </footer>
+    </div>
+</body>
+</html>
