@@ -101,7 +101,7 @@ All 7 rules must pass:
 - QualificationResults - JSON summaries
 - PropertySearchCache - API cache
 
-**##📞 Voice Call Setup**
+##📞 Voice Call Setup
 
 - Create Twilio account (free trial at https://www.twilio.com)
 - Purchase a phone number
